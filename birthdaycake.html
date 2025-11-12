@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customize Your Cake - Creamy Decadencies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body, html {
+    margin:0;
+    padding:0;
+    font-family:"Poppins",sans-serif;
+    background: url('https://images.pexels.com/photos/3026806/pexels-photo-3026806.jpeg') center/cover no-repeat;
+    color:#222;
+}
+header, footer {
+    padding:14px 20px;
+    background:rgba(255,51,153,0.85);
+    color:#fff;
+    text-align:center;
+}
+section {
+    padding:50px 20px;
+    max-width:700px;
+    margin:20px auto;
+    background:rgba(255,255,255,0.85);
+    border-radius:18px;
+    box-shadow:0 12px 40px rgba(255,51,153,0.14);
+}
+h2 {color:#ff66a3; margin-bottom:12px;}
+.custom-form label {display:block; margin:12px 0 4px;}
+.custom-form input[type=text], .custom-form select, .custom-form textarea {
+    width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; margin-bottom:12px; font-size:15px;
+    
+}
+
+.custom-form .option-group {margin-bottom:15px;}
+.custom-form button {background:#ff66a3; color:#fff; padding:12px 24px; border:none; border-radius:30px; font-weight:700; cursor:pointer; transition:0.2s;}
+.custom-form button:hover {transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,51,153,0.25);}
+.total-price {font-weight:700; color:#ff3399; margin-top:12px;}
+.cake-media {margin-bottom:20px; text-align:center;}
+.cake-media img, .cake-media video {width:100%; border-radius:14px;}
+
+#back-menu:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255,51,153,0.25);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Creamy Decadencies</h1>
+</header>
+
+<section>
+  <div class="cake-media" id="cake-media"></div>
+
+  <h2 id="cake-name">Birthday Cakes</h2>
+
+
+  <form class="custom-form" id="cake-form">
+    <div class="option-group">
+      <label>Would you like to add a message piped on the cake?</label>
+      <select name="addMessage" id="addMessage" required>
+        <option value="">Select</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+
+    <div class="option-group" id="message-options" style="display:none;">
+      <label>Message colour (R100)</label>
+      <select name="messageColor" id="messageColor">
+        <option value="bronze">Bronze</option>
+        <option value="gold">Gold</option>
+        <option value="silver">Silver</option>
+        <option value="other">Other (type below)</option>
+      </select>
+      <input type="text" id="messageColorOther" placeholder="Type your colour" style="display:none; margin-top:6px;">
+      <label>Message text (max 30 characters)</label>
+      <input type="text" name="messageText" maxlength="30" placeholder="Happy Birthday">
+      <small id="char-count">30 characters remaining</small>
+    </div>
+
+    <div class="option-group">
+      <label>Decoration (R50)</label>
+      <select name="decoration" id="decoration">
+        <option value="none">None</option>
+        <option value="metallic_balloons">Metallic balloons</option>
+        <option value="other">Other (type below)</option>
+      </select>
+      <input type="text" id="decorationOther" placeholder="Type your decoration" style="display:none; margin-top:6px;">
+    </div>
+
+    <div class="option-group">
+      <label>Topper</label>
+      <select name="topper" id="topper">
+        <option value="none">No topper</option>
+        <option value="number_candles">3D Number Candles</option>
+        <option value="birthday_topper">Happy Birthday</option>
+        <option value="congrats_topper">Congrats</option>
+        <option value="tall_candles">Tall Candles</option>
+        <option value="other">Other (type below)</option>
+      </select>
+      <input type="text" id="topperOther" placeholder="Type your topper" style="display:none; margin-top:6px;">
+    </div>
+
+    <div class="total-price">Total: R<span id="cake-total">0</span></div>
+    <button type="submit">Confirm Customization</button>
+  </form>
+
+  
+</section>
+
+<div style="text-align:center; margin-bottom:20px;">
+  <button id="back-menu" style="background:#ff66a3; color:#fff; padding:8px 16px; border:none; border-radius:12px; font-weight:700; cursor:pointer; transition:0.2s;">← Back to Menu</button>
+</div>
+<footer>
+  <p>&copy; 2025 Creamy Decadencies. All rights reserved.</p>
+</footer>
+
+
+<script>
+// Read URL parameters
+function getQueryParams() {
+  const params = {};
+  const queryString = window.location.search.substring(1);
+  queryString.split("&").forEach(pair => {
+    const [key, value] = pair.split("=");
+    if(key) params[key] = decodeURIComponent(value.replace(/\+/g, " "));
+  });
+  return params;
+}
+
+const params = getQueryParams();
+const cakeNameEl = document.getElementById("cake-name");
+const cakePriceEl = document.getElementById("cake-price");
+const cakeTotalEl = document.getElementById("cake-total");
+const cakeMediaEl = document.getElementById("cake-media");
+let basePrice = 0;
+
+if(params.name) cakeNameEl.textContent = params.name;
+if(params.price){
+  basePrice = parseInt(params.price);
+  cakePriceEl.textContent = 'R' + basePrice;
+  cakeTotalEl.textContent = basePrice;
+}
+if(params.desc){
+  const descPara = document.createElement('p');
+  descPara.textContent = params.desc;
+  cakePriceEl.insertAdjacentElement('afterend', descPara);
+}
+
+// Display image or video dynamically
+if(params.media){
+  if(params.media.endsWith('.mp4') || params.media.endsWith('.webm')){
+    const vid = document.createElement('video');
+    vid.src = params.media;
+    vid.autoplay = true;
+    vid.loop = true;
+    vid.muted = true;
+    vid.playsInline = true;
+    cakeMediaEl.appendChild(vid);
+  } else {
+    const img = document.createElement('img');
+    img.src = params.media;
+    img.alt = params.name || 'Cake';
+    cakeMediaEl.appendChild(img);
+  }
+}
+
+// Show message options if selected
+const addMessageSelect = document.getElementById("addMessage");
+const messageOptions = document.getElementById("message-options");
+const messageText = document.querySelector('input[name="messageText"]');
+const charCount = document.getElementById("char-count");
+
+addMessageSelect.addEventListener("change", ()=>{
+  messageOptions.style.display = addMessageSelect.value === "yes" ? "block" : "none";
+  calculateTotal();
+});
+
+// Character counter
+messageText.addEventListener("input", ()=>{
+  const remaining = 30 - messageText.value.length;
+  charCount.textContent = remaining + " characters remaining";
+});
+
+// Show "Other" inputs
+function setupOtherOption(selectId, inputId){
+  const select = document.getElementById(selectId);
+  const input = document.getElementById(inputId);
+  select.addEventListener("change", ()=>{
+    input.style.display = select.value === "other" ? "block" : "none";
+  });
+}
+setupOtherOption("messageColor", "messageColorOther");
+setupOtherOption("decoration", "decorationOther");
+setupOtherOption("topper", "topperOther");
+
+// Calculate total
+const decorationSelect = document.getElementById("decoration");
+const topperSelect = document.getElementById("topper");
+
+function calculateTotal(){
+  let total = basePrice;
+  if(addMessageSelect.value==="yes") total += 100;
+  if(decorationSelect.value !== "none") total += 50;
+  cakeTotalEl.textContent = total;
+}
+
+addMessageSelect.addEventListener("change", calculateTotal);
+decorationSelect.addEventListener("change", calculateTotal);
+topperSelect.addEventListener("change", calculateTotal);
+
+// Submit
+document.getElementById("cake-form").addEventListener("submit", e=>{
+  e.preventDefault();
+  alert("Your cake customization has been confirmed!\nTotal: R" + cakeTotalEl.textContent);
+});
+
+document.getElementById("back-menu").addEventListener("click", ()=>{
+  window.location.href = "index.html"; // replace with your main page filename
+});
+</script>
+
+
+</body>
+</html>
